@@ -18,3 +18,15 @@ Run `PYTHONPATH=src pytest -v` from the repository root.
 ## Roadmap / Future Work
 * Computer vision pipelines and live roadside CCTV camera integration
 * Prerecorded traffic video ingestion, V2I/IoT telemetry, and multi-agent / DQN scaling
+
+## System Architecture
+
+```mermaid
+flowchart TB
+    CLI["CLI & Overrides"] --> FUZZ["Mamdani FuzzyController"]
+    FUZZ --> RL["RLAdapter (Q-Learning)"]
+    RL --> SIM["CorridorSimulation (4 junctions)"]
+    FUZZ --> TESTS["pytest + parity_fixtures.json"]
+    TESTS --> CI["GitHub Actions CI"]
+    PDF["reports/Fuzzy_Logic_Assignment_FINAL.pdf"] --> CI
+```
